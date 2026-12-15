@@ -1,0 +1,12 @@
+{
+  "name": "wherewasit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "start:pass": "node --env-file-if-exists=.env server.js --pass"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1"
+  }
+}

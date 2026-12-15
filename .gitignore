@@ -1,0 +1,15 @@
+.env*
+node_modules/
+.cache/
+.local/
+*.log
+*.onnx
+client_secret*.json
+credentials*.json
+token*.json
+*.pem
+*.eml
+*.mbox
+*.har
+*.mp4
+exports/

@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #eff7fa;
+  color: #192f3a;
+  font:
+    16px/1.5 "DM Sans",
+    system-ui,
+    sans-serif;
+}
+#top,
+.brand,
+#top nav,
+#top nav a {
+  display: flex;
+  align-items: center;
+}
+#top {
+  background: white;
+  padding: 16px max(5vw, calc((100vw - 1140px) / 2));
+  border-bottom: 1px solid #e8eff1;
+  gap: 22px;
+}
+a {
+  color: inherit;
+}
+#top a {
+  text-decoration: none;
+}
+.brand {
+  font:
+    800 27px "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  gap: 7px;
+}
+.brand svg {
+  width: 26px;
+  height: 31px;
+  color: #ff7760;
+}
+#venue {
+  font-size: 14px;
+  color: #556e78;
+  border-left: 1px solid #dee5e8;
+  padding-left: 22px;
+}
+#top nav[hidden] {
+  display: none;
+}
+#top nav {
+  margin-left: auto;
+  gap: 8px;
+}
+#top nav a {
+  padding: 10px 18px;
+  font-size: 14px;
+  gap: 8px;
+  font-weight: 600;
+  color: #5e707b;
+  border-radius: 12px;
+}
+#top nav svg {
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#top nav [aria-current],
+#top nav a:hover {
+  color: #bb472f;
+  background: #fff2eb;
+}
+#top nav [aria-current] svg {
+  color: #fa7058;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  border: 1px solid #dee5ea;
+  border-radius: 12px;
+  padding: 12px;
+  background: white;
+  color: inherit;
+  max-width: 100%;
+}
+button {
+  background: linear-gradient(115deg, #f65c74, #ff9352);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  border-color: transparent;
+}
+button.secondary {
+  color: #324e60;
+  border-color: #dee5ea;
+  background: white;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #297b9d;
+  outline-offset: 3px;
+}
+#foot {
+  text-align: center;
+  color: #506874;
+  font-size: 12px;
+  padding: 22px;
+}
+@media (max-width: 740px) {
+  html:has(#top nav) {
+    scroll-padding-bottom: 90px;
+  }
+  body:has(#top nav) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  body {
+    background: #fff;
+  }
+  #top {
+    padding: 12px 5%;
+    justify-content: space-between;
+    gap: 6px;
+    border: 0;
+  }
+  #venue {
+    border: 0;
+    padding: 0;
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 20px;
+    height: 24px;
+  }
+  #top nav {
+    position: fixed;
+    inset: auto 0 0;
+    background: white;
+    box-shadow: 0 -4px 18px #2538490e;
+    border-top: 1px solid #eff0f2;
+    border-radius: 20px 20px 0 0;
+    z-index: 2100;
+    padding: 6px 6% calc(6px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+  }
+  #top nav a {
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  #top nav [aria-current] {
+    background: white;
+    font-weight: 700;
+  }
+  body:has(.guest-cover) #top {
+    background: linear-gradient(100deg,#247999,#438ba6 49%,#8dc5d7 73%);
+  }
+  body:has(.guest-cover) .brand {
+    color: white;
+  }
+  body:has(.guest-cover) #venue {
+    color: #183e50;
+  }
+}

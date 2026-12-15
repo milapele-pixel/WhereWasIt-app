@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin="anonymous"
+  />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="anonymous"></script>
+  <title>WhereWasIt · Park lost & found</title>
+  <link rel="stylesheet" href="/base.css" /><link
+    rel="stylesheet"
+    href="/guest.css"
+  /><link rel="stylesheet" href="/staff.css" />
+  <link rel="stylesheet" href="/voice.css" />
+  <header id="top">
+    <a href="#guest" class="brand"
+      ><svg viewBox="0 0 32 36">
+        <path
+          fill="currentColor"
+          d="M16 35Q2 21 2 15a14 14 0 1 1 28 0q0 7-14 20"
+        />
+        <circle cx="16" cy="14" r="6" fill="white" /></svg
+      >WhereWasIt</a
+    >
+    <span id="venue"></span>
+    <nav hidden>
+      <a href="#guest"
+        ><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z" /></svg
+        >Guest</a
+      ><a href="#desk"
+        ><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path
+            d="M5 6h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V8a2 2 0 0 1 2-2ZM15 6v2m0 3v2m0 3v2"
+          /></svg
+        >Desk</a
+      ><a href="#worker"
+        ><svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 7 0 0 1 16 0" /></svg
+        >Worker</a
+      >
+    </nav>
+  </header>
+  <main id="app"></main>
+  <footer id="foot"></footer>
+  <script type="module">
+    import { parkName } from "./park.js";
+    document.querySelector("#venue").textContent = parkName;
+    import { api } from "./common.js";
+    const fixedRole = { "/report": "guest", "/desk": "desk", "/workers": "worker" }[location.pathname];
+    const role = fixedRole || ({ "#desk": "desk", "#worker": "worker" }[location.hash] || "guest");
+    window.onhashchange = () => location.reload();
+    const root = document.querySelector("#app");
+    const nav = document.querySelector("#top nav");
+    if (fixedRole) {
+      nav.remove();
+      document.querySelector(".brand").href = location.pathname;
+      document.querySelector("#foot").remove();
+    } else {
+      nav.querySelector('a[href="#' + role + '"]').setAttribute("aria-current", "page");
+      nav.hidden = false;
+    }
+    try {
+      if (role === "desk" || role === "worker")
+        await (await import("./staff.js")).staff(root, role);
+      else await (await import("./guest.js")).guest(root);
+      if (!fixedRole) {
+        const info = await api("/api/info");
+        document.querySelector("#foot").textContent = "Demo  ·  " + info.storage;
+      }
+    } catch (error) {
+      root.textContent = error.message;
+    }
+  </script>
+</html>

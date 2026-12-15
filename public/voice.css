@@ -1,0 +1,26 @@
+.guest-ticket .voice-field button[data-speak] {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  padding:0;
+  font-size:22px;
+  line-height:1;
+}
+.guest-ticket button[data-speak].secondary[data-recording="true"] {
+  background: #ae3450;
+  color: white;
+}
+.guest-ticket button[data-recording="true"] svg {stroke:currentColor}
+.voice-panel {
+  margin-top: 12px;
+  color: #17557b;
+  font-size: 15px;
+}
+.guest-ticket .voice-panel [role="status"] {
+  display: block;
+  padding: 0;
+}
+.voice-panel button.secondary {
+  margin-top: 8px;
+  font-size: 14px;
+}
